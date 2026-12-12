@@ -306,7 +306,7 @@
     .cal-sum-item.expense{background:var(--red-light);color:var(--red-dark)}
     .cal-sum-item.balance{background:var(--blue-light);color:#4338ca}
     .cal-sum-label{font-size:.68rem;font-weight:600;opacity:.8;margin-bottom:2px}
-    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
     .cal-head{text-align:center;font-size:.72rem;font-weight:700;color:var(--gray-400);padding:6px 0}
     .cal-head:first-child{color:var(--red)}
     .cal-head:last-child{color:var(--blue)}
@@ -358,6 +358,13 @@
     .stat-table th{text-align:left;padding:9px 10px;font-size:.75rem;font-weight:700;color:var(--gray-400);border-bottom:1.5px solid var(--gray-200);background:var(--gray-50)}
     .stat-table td{padding:11px 10px;font-size:.85rem;border-bottom:1px solid var(--gray-100)}
     .stat-table tr:last-child td{border-bottom:none}
+    .stat-table td:first-child,.stat-table th:first-child{white-space:nowrap}
+    .stat-table td.num{white-space:nowrap}
+    @media(max-width:480px){
+      .st-yr{display:none}
+      .stat-table th{padding:8px 5px;font-size:.7rem}
+      .stat-table td{padding:10px 5px;font-size:.76rem}
+    }
     .num{text-align:right;font-weight:700}
     .num.income{color:var(--green-dark)}
     .num.expense{color:var(--red-dark)}
@@ -849,7 +856,7 @@
             <label class="form-label">연이율 (%)</label>
             <input type="number" id="inst-rate" class="form-input" value="18.93" step="0.01" min="0" max="100">
           </div>
-          <button class="submit-btn" onclick="addInstallment()" style="margin-top:4px">➕ 할부 추가</button>
+          <button class="btn-submit" onclick="addInstallment()" style="margin-top:4px">➕ 할부 추가</button>
         </div>
       </div>
       <div id="installment-list"></div>
@@ -2143,7 +2150,7 @@ function renderStats() {
       const me = ml.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
       const mb = mi - me;
       return `<tr>
-        <td>${m.slice(0,4)}년 ${parseInt(m.slice(5))}월</td>
+        <td><span class="st-yr">${m.slice(0,4)}년 </span>${parseInt(m.slice(5))}월</td>
         <td class="num expense">${fmt(me)}</td>
         <td class="num income">${fmt(mi)}</td>
         <td class="num ${mb>=0?'pos':'neg'}">${mb<0?'-':''}${fmt(Math.abs(mb))}</td>
